@@ -611,7 +611,7 @@ html #menu-movil .od-tema-etiqueta {
    · Como el marco sale del flujo, `<body>` reserva su alto con
      `padding-block-start: 100svh`; sin eso el contenido saltaria
      hacia arriba al encogerse.
-   · La foto lleva `background-position: 50% 0 → 50% 100%` para que
+   · La foto lleva `object-position: 50% 0 → 50% 100%` para que
      el recorte de la banda sea la parte de abajo de la foto.
    · El nombre y el lema se desvanecen en la primera mitad: la banda
      queda limpia y el nombre ya esta en la cabecera.
@@ -643,19 +643,21 @@ html .od-portada {
    arriba; el foco horizontal lo pone `--od-portada-foco-x`, porque en
    vertical el recorte es tan estrecho que conviene elegirlo a mano.
    El archivo tambien cambia por ancho: ver el bloque siguiente. */
+html .od-portada__marco {
+        display: contents;
+
+}
+
 html .od-portada__foto {
         --od-portada-foco-x: 50%;
         position: absolute;
         inset: 0;
-        background-image: url('/assets/portada/quita-la-luz-2150.jpg');
-        background-image: image-set(
-                url('/assets/portada/quita-la-luz-2150.avif') type('image/avif'),
-                url('/assets/portada/quita-la-luz-2150.webp') type('image/webp'),
-                url('/assets/portada/quita-la-luz-2150.jpg') type('image/jpeg')
-        );
-        background-size: cover;
-        background-position: var(--od-portada-foco-x) 0;
-        background-repeat: no-repeat;
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: var(--od-portada-foco-x) 0;
 
 }
 
@@ -677,52 +679,13 @@ html .od-portada__foto {
    duplicando los `@keyframes` del recorte: se cambia por ancho y la
    animacion lo respeta sola. */
 
-@media (max-width: 767px) and (orientation: portrait) {
-        html .od-portada__foto {
-                background-image: url('/assets/portada/quita-la-luz-movil.jpg');
-                background-image: image-set(
-                        url('/assets/portada/quita-la-luz-movil.avif') type('image/avif'),
-                        url('/assets/portada/quita-la-luz-movil.webp') type('image/webp'),
-                        url('/assets/portada/quita-la-luz-movil.jpg') type('image/jpeg')
-                );
-                --od-portada-foco-x: 50%;
-        }
-}
-
-@media (max-width: 767px) and (orientation: landscape) {
-        html .od-portada__foto {
-                background-image: url('/assets/portada/quita-la-luz-1024.jpg');
-                background-image: image-set(
-                        url('/assets/portada/quita-la-luz-1024.avif') type('image/avif'),
-                        url('/assets/portada/quita-la-luz-1024.webp') type('image/webp'),
-                        url('/assets/portada/quita-la-luz-1024.jpg') type('image/jpeg')
-                );
-        }
-}
-
+/* Los archivos por pantalla se eligen en Portada.jsx (<picture>); aquí solo el foco. */
 @media (min-width: 768px) and (max-width: 1023px) {
         html .od-portada__foto {
-                background-image: url('/assets/portada/quita-la-luz-1440.jpg');
-                background-image: image-set(
-                        url('/assets/portada/quita-la-luz-1440.avif') type('image/avif'),
-                        url('/assets/portada/quita-la-luz-1440.webp') type('image/webp'),
-                        url('/assets/portada/quita-la-luz-1440.jpg') type('image/jpeg')
-                );
                 /* Tablet vertical: `cover` recorta casi 8 de cada 10 px de
                    ancho y el centro de la foto es pared. 68 % deja dentro
                    la prensa y las tazas. */
                 --od-portada-foco-x: 68%;
-        }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-        html .od-portada__foto {
-                background-image: url('/assets/portada/quita-la-luz-1440.jpg');
-                background-image: image-set(
-                        url('/assets/portada/quita-la-luz-1440.avif') type('image/avif'),
-                        url('/assets/portada/quita-la-luz-1440.webp') type('image/webp'),
-                        url('/assets/portada/quita-la-luz-1440.jpg') type('image/jpeg')
-                );
         }
 }
 
@@ -2726,4 +2689,11 @@ html .od-portada__logo img {
         display: block;
         inline-size: 100%;
         block-size: auto;
+}
+
+/* El HTML ya escrito trae el botón de tema de escritorio; en móvil vive dentro del menú. */
+@media (max-width: 767px) {
+  html #site-header > div > #theme-toggle {
+    display: none;
+  }
 }

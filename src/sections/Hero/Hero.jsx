@@ -1,3 +1,10 @@
+import camiseta480avif from '../../../assets/stock/camiseta-cats-480.avif';
+import camiseta480webp from '../../../assets/stock/camiseta-cats-480.webp';
+import camiseta800avif from '../../../assets/stock/camiseta-cats-800.avif';
+import camiseta800webp from '../../../assets/stock/camiseta-cats-800.webp';
+
+const camisetaSizes = '(min-width: 520px) 396px, 72vw';
+
 export default function Hero() {
   return (
     <>
@@ -81,12 +88,22 @@ export default function Hero() {
 
               <div className="w-full h-full bg-surface sticker-border sticker-shadow-lg p-2.5 sm:p-3 flex flex-col od-hero__media">
                 <div className="w-full h-full sticker-border overflow-hidden relative bg-soft">
-                  <img
-                    src="assets/stock/camiseta-cats.jpg"
-                    alt="Camiseta estampada con una ilustración de gato"
-                    className="w-full h-full object-cover object-center"
-                    loading="eager"
-                  />
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet={`${camiseta480avif} 480w, ${camiseta800avif} 800w`}
+                      sizes={camisetaSizes}
+                    />
+                    <img
+                      src={camiseta480webp}
+                      srcSet={`${camiseta480webp} 480w, ${camiseta800webp} 800w`}
+                      sizes={camisetaSizes}
+                      alt="Camiseta estampada con una ilustración de gato"
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

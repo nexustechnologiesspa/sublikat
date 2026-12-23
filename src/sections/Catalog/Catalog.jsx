@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ProductCard from './ProductCard.jsx';
 import ProductDetail from './ProductDetail.jsx';
 import { catalogCategories, catalogProducts } from './catalogData.js';
@@ -46,9 +46,8 @@ function getTablistCeiling() {
 }
 
 export default function Catalog() {
-  const [activeCategory, setActiveCategory] = useState(getInitialActiveCategory);
+  const [activeCategory, setActiveCategory] = useState(defaultCategory);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const initialActiveCategory = useRef(activeCategory);
   const alignmentFrame = useRef(null);
   const alignmentCleanup = useRef(null);
   const openerRef = useRef(null);
@@ -165,6 +164,14 @@ export default function Catalog() {
     schedulePanelAlignment(category.panelId);
   };
 
+  /* La categoría guardada se aplica al activar la página, antes de pintar: el
+     HTML ya escrito siempre trae la primera. */
+  useLayoutEffect(() => {
+    const initialCategory = getInitialActiveCategory();
+    setActiveCategory(initialCategory);
+    persistActiveCategory(initialCategory);
+  }, []);
+
   useEffect(() => {
     const activateFromHash = () => {
       const category = getCategoryFromHash(window.location.hash);
@@ -173,8 +180,6 @@ export default function Catalog() {
       persistActiveCategory(category.dataCategoria);
     };
 
-    persistActiveCategory(initialActiveCategory.current);
-    activateFromHash();
     window.addEventListener('hashchange', activateFromHash);
     return () => window.removeEventListener('hashchange', activateFromHash);
   }, []);

@@ -170,3 +170,36 @@ for (const fila of portada) {
     kb(fila.webp)
   );
 }
+
+// ---------- resto de imágenes ----------
+// Gato del catálogo, beneficios, portada del héroe y marca: cada una en los anchos
+// que de verdad se ven en pantalla.
+const OTRAS = [
+  { carpeta: 'gato/catalogo', maestros: /^[a-z0-9-]+\.jpe?g$/i, anchos: [480, 720, 960] },
+  { carpeta: 'beneficios', maestros: /\.jpe?g$/i, anchos: [320, 480] },
+  { carpeta: 'stock', maestros: /\.jpe?g$/i, anchos: [480, 800] },
+  { carpeta: 'marca', maestros: /^logo-sublikat\.png$/, anchos: [400, 800] },
+  { carpeta: 'marca', maestros: /^logo-gato\.png$/, anchos: [96], formatos: ['webp'] }
+];
+
+console.log('\notras imágenes');
+for (const { carpeta, maestros, anchos, formatos = ['avif', 'webp'] } of OTRAS) {
+  const ruta = join(RAIZ, 'assets', carpeta);
+  let bytes = 0;
+  for (const nombre of (await readdir(ruta)).filter((n) => maestros.test(n)).sort()) {
+    const maestro = join(ruta, nombre);
+    for (const ancho of anchos) {
+      for (const formato of formatos) {
+        const destino = `${maestro.replace(/\.[a-z]+$/i, '')}-${ancho}.${formato}`;
+        if (FUERZA || !(await newerThan(destino, maestro))) {
+          await sharp(maestro)
+            .resize({ width: ancho, kernel: 'lanczos3' })
+            .toFormat(formato, formato === 'avif' ? AVIF : WEBP)
+            .toFile(destino);
+        }
+        bytes += (await stat(destino)).size;
+      }
+    }
+  }
+  console.log(carpeta.padEnd(34), kb(bytes), 'KB en total');
+}

@@ -567,8 +567,8 @@
     }
 
     @keyframes od-portada-recorte {
-      from { background-position: var(--od-portada-foco-x, 50%) 0; }
-      to   { background-position: var(--od-portada-foco-x, 50%) 100%; }
+      from { object-position: var(--od-portada-foco-x, 50%) 0; }
+      to   { object-position: var(--od-portada-foco-x, 50%) 100%; }
     }
 
     @keyframes od-portada-desvanecer {

@@ -1,0 +1,6 @@
+/* Tailwind compilado al construir (antes se generaba en el teléfono con
+   cdn.tailwindcss.com, que bloqueaba la página). Se importa el ÚLTIMO, el
+   mismo lugar que ocupaba el <style> del CDN, para no cambiar la cascada. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
