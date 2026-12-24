@@ -271,7 +271,7 @@ export default function Header() {
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 tx-ink font-bold text-sm tracking-wide">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-7 tx-ink font-bold text-sm tracking-wide">
           {renderNavigationLinks()}
         </nav>
 

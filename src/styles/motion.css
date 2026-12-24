@@ -644,6 +644,13 @@
      página hacia los lados. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Las piezas esperan fuera de su sitio y ensanchaban la página en móvil y
+       tablet. `clip` (no `hidden`) recorta sin romper lo pegajoso ni las
+       líneas de tiempo del scroll. */
+    html main {
+      overflow-x: clip;
+    }
+
     html .gal-grid {
       --gal-x: 150px;
       --gal-y: 100px;

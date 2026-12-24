@@ -1098,6 +1098,9 @@ html .product-card__open:focus-visible {
 
 html .product-card__media {
   position: relative;
+  /* La foto, el gato y la insignia no reciben el toque: pasa al botón que cubre
+     la tarjeta, así tocar la imagen abre la ficha. */
+  pointer-events: none;
   flex: none;
   /* Suelo de la foto: por debajo ya no se recorta más, la ficha asoma y se
      llega a ella con el desplazamiento normal. */
