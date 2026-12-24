@@ -1,0 +1,23 @@
+/* Fuentes propias, recortadas a español: evitan dos conexiones a Google.
+   `swap`: el texto se lee de inmediato con la fuente del sistema mientras llegan. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500 700; /* archivo recortado al peso 600, el único que usan los titulares */
+  font-display: swap;
+  src: url('../../assets/fuentes/fraunces.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url('../../assets/fuentes/nunito.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../assets/fuentes/nunito-italica.woff2') format('woff2');
+}

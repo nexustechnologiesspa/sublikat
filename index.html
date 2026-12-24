@@ -30,15 +30,17 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
     <title>Sublikat — Taller de sublimación y estampados en Santiago</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" href="/assets/marca/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/marca/favicon-180.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&amp;family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&amp;display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // Tema antes del primer pintado, para que el modo oscuro no parpadee en claro.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('sublikat-tema'); } catch (e) {}
+        try { t = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t || 'light');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

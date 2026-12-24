@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import logoGato from '../../../assets/marca/logo-gato.png';
+import logoGato from '../../../assets/marca/logo-gato-96.webp';
 
 const themeStorageKey = 'sublikat-tema';
 const navigationItems = [
@@ -30,21 +30,29 @@ function getInitialTheme() {
 }
 
 export default function Header() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  /* Empieza igual que el HTML ya escrito (claro, escritorio) y se corrige antes
+     del primer pintado: así React lo activa sin volver a dibujarlo. */
+  const [theme, setTheme] = useState('light');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(
-    () => window.matchMedia?.('(max-width: 767px)').matches ?? false
-  );
+  const [isMobile, setIsMobile] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const isDark = theme === 'dark';
 
+  const themeReady = useRef(false);
   useLayoutEffect(() => {
+    if (!themeReady.current) {
+      themeReady.current = true;
+      const initialTheme = getInitialTheme();
+      document.documentElement.setAttribute('data-theme', initialTheme);
+      setTheme(initialTheme);
+      return;
+    }
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!window.matchMedia) return undefined;
 
     const query = window.matchMedia('(max-width: 767px)');
@@ -69,12 +77,8 @@ export default function Header() {
   }, [isMobile, menuOpen]);
 
   /* --hh tiene que seguir al alto REAL de la cabecera. Medirlo solo al
-     montar (y en `load`/`resize`) fallaba: Tailwind se genera en el
-     navegador desde el CDN y, si aún no había pintado sus clases, la
-     cabecera medía más de 1000 px sin estilos. El navegador ya había
-     disparado `load`, así que nadie volvía a medir y la portada se
-     "encogía" hasta ese alto gigante: la foto crecía al bajar y tapaba
-     las secciones. Un ResizeObserver vuelve a medir en cuanto cambia. */
+     montar (y en `load`/`resize`) no basta: cambia al abrir el menú o al
+     llegar las fuentes. Un ResizeObserver vuelve a medir en cuanto cambia. */
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return undefined;
@@ -267,7 +271,7 @@ export default function Header() {
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 tx-ink font-bold text-sm tracking-wide">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-7 tx-ink font-bold text-sm tracking-wide">
           {renderNavigationLinks()}
         </nav>
 

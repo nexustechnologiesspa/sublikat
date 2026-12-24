@@ -5,17 +5,13 @@
  * del catálogo como muestra. Para cambiarlas basta con editar
  * `trabajos`: cada foto se busca por su nombre en `assets/productos/`.
  */
-const fotos480 = import.meta.glob('../../../assets/productos/*/*-480.webp', {
-  eager: true,
-  import: 'default'
-});
-const fotos960 = import.meta.glob('../../../assets/productos/*/*-960.webp', {
+const fotos = import.meta.glob('../../../assets/productos/*/*-{480,960}.{avif,webp}', {
   eager: true,
   import: 'default'
 });
 
-const buscar = (modulos, nombre) =>
-  Object.entries(modulos).find(([ruta]) => ruta.endsWith(`/${nombre}`))?.[1];
+const buscar = (nombre) =>
+  Object.entries(fotos).find(([ruta]) => ruta.endsWith(`/${nombre}`))?.[1];
 
 const trabajos = [
   { foto: 'tazas', titulo: 'Tazas para un cumpleaños', detalle: 'Regalos personalizados' },
@@ -28,9 +24,13 @@ const trabajos = [
   { foto: 'mousepads', titulo: 'Mousepads de oficina', detalle: 'Regalos personalizados' }
 ].map((trabajo) => ({
   ...trabajo,
-  w480: buscar(fotos480, `${trabajo.foto}-480.webp`),
-  w960: buscar(fotos960, `${trabajo.foto}-960.webp`)
-})).filter((trabajo) => trabajo.w480 && trabajo.w960);
+  w480: buscar(`${trabajo.foto}-480.webp`),
+  w960: buscar(`${trabajo.foto}-960.webp`),
+  a480: buscar(`${trabajo.foto}-480.avif`),
+  a960: buscar(`${trabajo.foto}-960.avif`)
+})).filter((trabajo) => trabajo.w480 && trabajo.w960 && trabajo.a480 && trabajo.a960);
+
+const sizes = '(min-width: 1024px) 280px, 46vw';
 
 export default function Gallery() {
   return (
@@ -52,16 +52,23 @@ export default function Gallery() {
         {trabajos.map((trabajo, index) => (
           <li className={`gal-item${[0, 5].includes(index) ? ' gal-item--alto' : ''}${[2, 7].includes(index) ? ' gal-item--ancho' : ''}`} key={trabajo.foto}>
             <figure>
-              <img
-                src={trabajo.w960}
-                srcSet={`${trabajo.w480} 480w, ${trabajo.w960} 960w`}
-                sizes="(min-width: 1024px) 280px, 46vw"
-                alt={trabajo.titulo}
-                width="960"
-                height="960"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={`${trabajo.a480} 480w, ${trabajo.a960} 960w`}
+                  sizes={sizes}
+                />
+                <img
+                  src={trabajo.w960}
+                  srcSet={`${trabajo.w480} 480w, ${trabajo.w960} 960w`}
+                  sizes={sizes}
+                  alt={trabajo.titulo}
+                  width="960"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <figcaption>
                 <strong>{trabajo.titulo}</strong>
                 <span>{trabajo.detalle}</span>

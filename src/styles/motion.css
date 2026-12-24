@@ -567,8 +567,8 @@
     }
 
     @keyframes od-portada-recorte {
-      from { background-position: var(--od-portada-foco-x, 50%) 0; }
-      to   { background-position: var(--od-portada-foco-x, 50%) 100%; }
+      from { object-position: var(--od-portada-foco-x, 50%) 0; }
+      to   { object-position: var(--od-portada-foco-x, 50%) 100%; }
     }
 
     @keyframes od-portada-desvanecer {
@@ -644,6 +644,13 @@
      página hacia los lados. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Las piezas esperan fuera de su sitio y ensanchaban la página en móvil y
+       tablet. `clip` (no `hidden`) recorta sin romper lo pegajoso ni las
+       líneas de tiempo del scroll. */
+    html main {
+      overflow-x: clip;
+    }
+
     html .gal-grid {
       --gal-x: 150px;
       --gal-y: 100px;

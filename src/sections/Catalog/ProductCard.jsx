@@ -5,6 +5,11 @@ import { productImages, productImageSizes } from './productImages.js';
 import { getCatImage } from './catImages.js';
 import { productQuoteLink } from '../../utils/whatsapp.js';
 
+/* 1 px transparente. En pantallas táctiles el gato tapa siempre la foto (solo se
+   destapa al pasar el mouse), así que ahí no se descarga una foto que nadie ve. */
+const PIXEL =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 export default function ProductCard({ product, onOpen }) {
   const photo = productImages[product.dataOdId];
   const cat = getCatImage(product);
@@ -31,6 +36,7 @@ export default function ProductCard({ product, onOpen }) {
       <div className={cat ? 'product-card__media product-card__media--cat' : 'product-card__media'}>
         {photo ? (
           <picture>
+            {cat && <source media="(hover: none)" srcSet={PIXEL} />}
             <source type="image/avif" srcSet={photo.avif} sizes={productImageSizes} />
             <source type="image/webp" srcSet={photo.webp} sizes={productImageSizes} />
             <img
@@ -46,17 +52,20 @@ export default function ProductCard({ product, onOpen }) {
           <ProductIcon svgKey={product.svgKey} />
         )}
         {cat && (
-          <img
-            className="product-card__cat"
-            src={cat.fallback}
-            srcSet={cat.webp}
-            sizes={productImageSizes}
-            alt={cat.alt}
-            width="960"
-            height="960"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/avif" srcSet={cat.avif} sizes={productImageSizes} />
+            <img
+              className="product-card__cat"
+              src={cat.fallback}
+              srcSet={cat.webp}
+              sizes={productImageSizes}
+              alt={cat.alt}
+              width="960"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         )}
         <span className="product-card__badge">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
